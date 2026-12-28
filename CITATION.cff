@@ -1,9 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this code or these results, please cite this repository."
+message: "If you use this code or these results, please cite the archived release."
 type: software
 title: "CASH-IQA: Training-Free Blind Image Quality Assessment via Automated Fusion of Frozen Encoders"
 version: 1.0.0
+doi: 10.5281/zenodo.25729928
 date-released: 2026-12-29
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25729928
+    description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25729927
+    description: "All versions (resolves to the latest)"
 authors:
   - family-names: Robert
     given-names: Wordson

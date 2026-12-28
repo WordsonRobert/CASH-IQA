@@ -1,5 +1,7 @@
 # CASH-IQA: Training-Free Blind Image Quality Assessment via Automated Fusion of Frozen Encoders
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729927.svg)](https://doi.org/10.5281/zenodo.25729927)
+
 CASH-IQA predicts perceptual image quality without training a single network weight.
 
 **How it works:**
@@ -252,8 +254,14 @@ cd ../02_automl_pipeline && bash smoke_test.sh && bash run_all.sh
 
 ## Citation
 
-Paper in preparation. If you use this code or these results, please cite this repository; the metadata is in
-[`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
+Paper in preparation. If you use this code or these results, please cite the archived release:
+
+> Robert, W. (2026). *CASH-IQA: Training-Free Blind Image Quality Assessment via Automated Fusion of Frozen Encoders*
+> (version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25729928
+
+That DOI is version 1.0.0, the exact state behind the reported results.
+[10.5281/zenodo.25729927](https://doi.org/10.5281/zenodo.25729927) always points to the latest version. Machine-readable
+metadata: [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
