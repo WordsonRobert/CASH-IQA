@@ -44,7 +44,12 @@ CASH-IQA predicts perceptual image quality without training a single network wei
 The protocol is nested: 10 outer 80/20 splits, each with 5 grouped inner folds. Values are median test SROCC
 and PLCC. Δ is the mean paired gain over ridge regression on the concatenated features of all six encoders,
 which is the standard frozen-encoder protocol. Wins count splits out of 10. The p-values come from a paired
-Wilcoxon test, Holm-corrected across datasets; 0.012 is the smallest value attainable with 10 splits.
+Wilcoxon test over splits, Holm-corrected across datasets; 0.012 is the smallest value attainable with 10 splits.
+The splits share images, so the gain was also tested by resampling reference images (synthetic sets) or images
+(authentic sets): it holds on all six datasets (Holm p ≤ 0.018), and across the six datasets (p = 0.031)
+([`results/tables/significance_robust.csv`](results/tables/significance_robust.csv)). Against the best single
+encoder it holds on five; on CSIQ, ridge on ARNIQA alone is as good. A conservative corrected t-test, which also
+allows for re-drawing the training part, confirms the gain individually only on KonIQ-10k.
 
 | Dataset | SROCC | PLCC | Ridge (concat) | Δ | Wins | Holm p |
 |---|---|---|---|---|---|---|
@@ -63,17 +68,22 @@ Full table, with protocol, aggregation and source for every number: [`results/ta
 |---|---|---|---|
 | KonIQ-10k | best | 0.936 | 0.916 (SLIQUE) |
 | SPAQ | best | 0.923–0.924 | 0.921 (SLIQUE) |
-| TID2013 (nested) | best | 0.922 | 0.904 (SHAMISA) |
-| LIVE Challenge | tied | 0.897 | 0.897 (SLIQUE) |
+| TID2013 | best (nested), 5th of 6 (70/10/20) | 0.922 (nested), 0.840 (70/10/20) | 0.904 (SHAMISA, 70/10/20) |
+| LIVE Challenge | tied | 0.897 (nested), 0.892 (70/10/20) | 0.897 (SLIQUE, a mean) |
 | CSIQ | close | 0.965 (nested), 0.958 (70/10/20) | 0.962 (ARNIQA, 70/10/20); 0.981 (SHAMISA preprint) |
-| KADID-10k | close | 0.953 | 0.957 (SLIQUE, a mean) |
+| KADID-10k | close | 0.953 (nested), 0.945 (70/10/20) | 0.957 (SLIQUE, a mean) |
 
-The gap to per-dataset fine-tuned models is 0.005–0.022 SROCC, with zero trained parameters.
+Published methods mostly use 70/10/20 splits, so the matched comparison is with our 70/10/20 numbers. On
+KonIQ-10k, plain ridge on the six encoders (0.930) already exceeds the closest published value; most of that lead
+comes from the encoder pool, not from the search.
+
+The gap to the best per-dataset fine-tuned model is 0.007–0.022 SROCC (nested protocol), with zero trained
+network parameters.
 
 ### Main findings
 
 1. **The search space matters; the optimiser hardly does.**
-   - Random search, LHS + successive halving, TPE and TPE + Hyperband end within 0.005 SROCC at an equal
+   - Random search, LHS + successive halving, TPE and TPE + Hyperband end within 0.008 SROCC at an equal
      budget ([fig. 2](figures/fig2_anytime_curves.pdf)).
    - The regressor family the search selects depends on the distortion regime. On synthetic distortions it
      picks local retrieval models (24 of 30 splits); on authentic photographs it picks global kernel ridge (30
@@ -82,7 +92,7 @@ The gap to per-dataset fine-tuned models is 0.005–0.022 SROCC, with zero train
    - On synthetic distortions, IQA self-supervision carries the fusion gain. On TID2013, ARNIQA scores +0.093;
      its own ImageNet initialisation, ResNet-50, scores −0.020.
    - On authentic photographs, CLIP carries it ([fig. 4](figures/fig4_shapley_fusion_gain.pdf)).
-   - ARNIQA × CONTRIQUE is the strongest redundancy. Distortion-aware × semantic pairs are synergistic
+   - ARNIQA × CONTRIQUE is the strongest redundancy on synthetic data. Distortion-aware × semantic pairs are synergistic
      ([fig. 5](figures/fig5_shapley_interactions.pdf)).
 3. **The attribution ranking does not need re-tuning; its magnitudes do.**
    - Scoring every subset with the selected model held fixed (inactive encoders' weights set to zero, nothing
@@ -114,8 +124,11 @@ The gap to per-dataset fine-tuned models is 0.005–0.022 SROCC, with zero train
 
 ```
 CASH-IQA/
-├── README.md
+├── README.md · CHANGELOG.md
+├── LICENSE (MIT, code) · LICENSE-CC-BY-4.0.txt (results) · NOTICE.md (datasets, encoders)
+├── CITATION.cff · .zenodo.json      citation metadata
 ├── requirements.txt                 dependencies for 02 + 03 (01 has its own, GPU)
+├── requirements-lock.txt            exact versions used to regenerate the tables on a CPU
 │
 ├── 01_feature_extraction/           images -> features/{dataset}/{encoder}.h5          (GPU, ~6 h on a laptop GPU)
 │   ├── iqa_datasets.py              loaders and standard protocols for the six datasets
@@ -146,6 +159,7 @@ CASH-IQA/
 ├── 03_analysis/                     post-processing of the shipped results              (CPU, seconds)
 │   ├── sanity_checks.py             completeness, budget accounting, budget adequacy, NaNs
 │   ├── shapley_fusion_gain.py       Shapley values / interactions of the fusion gain, bootstrap CIs
+│   ├── robust_significance.py       gain over ridge without assuming independent splits (about 2 min)
 │   ├── compare_published.py         comparison with published methods (+ published_baselines.csv with sources)
 │   ├── noretune_shapley_check.py    stage 5 vs exact Shapley: agreement, magnitude, pre-registered verdict
 │   ├── transfer_shrinkage.py        stage 6: leave-one-dataset-out shrinkage, in-domain cost, pre-registered verdict
@@ -158,6 +172,7 @@ CASH-IQA/
 │   ├── stage3b_transfer_variants/   {variant}/{source}.json                                               (18 files)
 │   ├── stage5_noretune_shapley/     {dataset}/split{k}.json, 63 subsets without re-tuning per file          (60 files)
 │   ├── stage6_transfer_shrinkage/   cross/{source}.json + indomain/{dataset}/split{k}.json, 11 alphas       (66 files)
+│   ├── predictions_nested.npz       per-image test predictions, nested protocol
 │   ├── tables/                      every table (CSV)
 │   ├── work/                        frozen splits (splits.json per dataset) + plan.json (GPU benchmark)
 │   ├── logs/                        stage-0 log, run logs, smoke-test log, per-job logs (tar.gz)
@@ -175,14 +190,16 @@ Each folder has its own README describing its contents and outputs.
 
 ### From the shipped results
 
-This needs a CPU only and no data. It regenerates every table and figure, and the regenerated tables are
-identical to the shipped ones.
+This needs a CPU only and no data. It regenerates the tables and figures from the raw results, up to row order and
+floating-point rounding. (`per_distortion.csv` and `per_reference.csv` need the full `preds.npz` files and are kept
+as shipped.) `requirements-lock.txt` lists exact package versions.
 
 ```bash
 pip install -r requirements.txt
 python 03_analysis/sanity_checks.py          # PROBLEMS: none
 cd 02_automl_pipeline && python stage4_analysis.py && python stage3b_summary.py && cd ..
 python 03_analysis/shapley_fusion_gain.py
+python 03_analysis/robust_significance.py     # about 2 min
 python 03_analysis/compare_published.py
 python 03_analysis/noretune_shapley_check.py
 python 03_analysis/transfer_shrinkage.py
@@ -225,6 +242,9 @@ cd ../02_automl_pipeline && bash smoke_test.sh && bash run_all.sh
   - The primary strategy (TPE + Hyperband) was fixed in advance.
 - **Statistics.** Medians over splits; paired Wilcoxon tests over splits, Holm-corrected across datasets; PLCC
   after a 4-parameter logistic fit.
+- **Pretraining overlap.** No encoder was pretrained on quality labels, but ARNIQA and CONTRIQUE were trained on
+  KADIS-700k images with distortion types that largely match those of KADID-10k. Their advantage on KADID-10k may
+  partly reflect this. Image-level overlap with the test sets has not been audited.
 - **Follow-up experiments (stages 5 and 6).** Their success criteria were written into the scripts before they
   were run, and both are reported as they came out: stage 5 met its criterion, stage 6 did not. Neither
   re-selects anything on test data; both reproduce the earlier stages exactly at their reference setting
@@ -232,4 +252,11 @@ cd ../02_automl_pipeline && bash smoke_test.sh && bash run_all.sh
 
 ## Citation
 
-Paper in preparation. If you use this code or these results, please cite this repository.
+Paper in preparation. If you use this code or these results, please cite this repository; the metadata is in
+[`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
+
+## Licence
+
+Code: MIT. Results, figures and documentation: CC BY 4.0. The subjective scores in `features/*/meta.csv` belong to
+the dataset authors, and the encoder weights keep their own licences (MAE is non-commercial). Details and required
+notices: [`NOTICE.md`](NOTICE.md).

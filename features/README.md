@@ -19,5 +19,8 @@ features/{dataset}/{encoder}.h5    NOT in git (~4.8 GB in total): datasets `keys
 | `synthetic` | bool |
 | `width`, `height` | image size as seen by the encoders |
 
+`SHA256SUMS` lists the checksums of the 36 H5 files used for the reported results. The scores in `meta.csv` belong to
+the dataset authors; see [`../NOTICE.md`](../NOTICE.md).
+
 To get the H5 files, run `01_feature_extraction/run_extraction.sh`, or copy an existing extraction into this
 folder.

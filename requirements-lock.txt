@@ -1,0 +1,11 @@
+# Exact versions with which the shipped tables were regenerated and checked on a CPU (Python 3.13, Linux, 2026-12-29).
+# The GPU runs of stages 0-6 record their own versions in the "env" field of every result file.
+torch==2.16.0
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+h5py==3.16.0
+PyYAML==6.0.3
+optuna==5.1.0
+tabulate==0.10.0
+matplotlib==3.11.2

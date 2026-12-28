@@ -117,6 +117,7 @@ mirrored to Google Drive so that an interrupted session can be resumed.
 - **Stage-6 `indomain` file:** `selected` (stage-1 configuration), `alphas`, `inner.{alpha}`, `test.{alpha}`,
   `check_alpha0_test_diff` (0), `seconds`.
 
-Per-split test predictions (`preds.npz`) are not shipped because of their size. The failure tables derived from
+Full per-split predictions (`preds.npz`) are not shipped; the nested predictions of `tpe_hb` and the ridge
+baselines are in `../results/predictions_nested.npz`. The failure tables derived from
 them (`tables/per_distortion.csv`, `tables/per_reference.csv`) are shipped, and `stage4_analysis.py` keeps them
 when no `preds.npz` is found.

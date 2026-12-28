@@ -41,7 +41,7 @@ def ridge_path(X, y, alphas):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feat", default=str(Path(__file__).resolve().parents[1] / "features"))
-    ap.add_argument("--splits", type=int, default=3)
+    ap.add_argument("--splits", type=int, default=10)
     a = ap.parse_args()
     alphas = np.logspace(-3, 3, 13)
     rows = []

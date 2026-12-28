@@ -13,7 +13,8 @@ stage5_noretune_shapley/{dataset}/split{k}.json  63 encoder subsets scored with 
 stage6_transfer_shrinkage/cross/{source}.json    stage-3 model with weights shrunk toward equal, 11 alphas, 5 targets
 stage6_transfer_shrinkage/indomain/{dataset}/split{k}.json   stage-1 model at 11 alphas: inner CV and test
 work/{dataset}/splits.json                       the frozen splits (nested, holdout, cv_full) - regenerate bit-identically with stage0
-work/plan.json                                   stage-0 GPU benchmark + run-time projection
+work/plan.json                                   stage-0 GPU benchmark + run-time projection (snapshot taken before stage 2, see note)
+predictions_nested.npz                           per-image test predictions, nested protocol: tpe_hb, ridge_concat, ridge_{encoder}
 logs/                                            stage0_prepare.log, stages1to4_run.log, stages5to6_run.log, smoke_test.log,
                                                  per_job_logs.tar.gz (stages 1, 2, 3, 5, 6)
 report_stage4.md                                 auto-generated summary of the stage 1-3b tables
@@ -21,6 +22,11 @@ report_stage5.txt                                output of 03_analysis/noretune_
 report_stage6.txt                                output of 03_analysis/transfer_shrinkage.py (verdict: DOES NOT CLOSE THE GAP)
 tables/                                          see below
 ```
+
+**Note on `plan.json`.** It is the snapshot written by stage 0 and still lists a stage-2 budget of 400
+fold-evaluations. The budget was raised to 800 before stage 2 ran: all 3,780 stage-2 records have
+`fold_evals = 800`, and `sanity_checks.py` (check 2) enforces it. The snapshot is kept as written, so its
+stage-2 time projection refers to 400.
 
 **Counts:** stage 1 has 840 JSON files; stage 2 has 60 JSONL files (3,780 searches); stage 3 has 6 files;
 stage 3b has 18 files; stage 5 has 60 files (3,780 subset evaluations, no search); stage 6 has 6 + 60 files.
@@ -31,6 +37,7 @@ stage 3b has 18 files; stage 5 has 60 files (3,780 subset evaluations, no search
 |---|---|---|
 | `headline_nested.csv`, `headline_holdout.csv` | per (dataset, method): n, SROCC median / mean / std, PLCC median / mean, KRCC, RMSE | `stage4_analysis.py` |
 | `significance_nested.csv`, `significance_holdout.csv` | `tpe_hb` vs each baseline: mean paired difference, wins / losses, Wilcoxon p, Holm-adjusted p (across the 6 datasets) | `stage4_analysis.py` |
+| `significance_robust.csv` | the same gain tested without assuming independent splits: cluster bootstrap over references / images, Nadeau–Bengio corrected t, Wilcoxon across the 6 datasets; vs `ridge_concat` and vs the best single encoder (chosen on inner CV) | `03_analysis/robust_significance.py` |
 | `automl_benchmark.csv` | per strategy: final test / inner median, search seconds, number of full evaluations, budget fraction to reach 99% of the final inner score | `stage4_analysis.py` |
 | `automl_anytime.csv` | median test and inner score of the incumbent at 2, 5, 10, 20, 30, 50, 75 and 100% of the budget | `stage4_analysis.py` |
 | `family_selection_counts.csv` | family selected by `tpe_hb`, counted over the 10 splits | `stage4_analysis.py` |

@@ -70,7 +70,7 @@ for ds in DS:
         if frozenset(E) in recs and f1.exists():
             d.append(recs[frozenset(E)]["test"]["srocc"] - json.load(open(f1))["test"]["srocc"])
     if d:
-        print(f"  {ds:<9} median paired difference {np.median(d):+.4f}  (|diff| <= ~0.004 -> budget adequate)")
+        print(f"  {ds:<9} paired difference: median {np.median(d):+.4f}  mean {np.mean(d):+.4f}  (|median| <= ~0.004 -> budget adequate)")
 
 print("=" * 100, "\n4) STAGE 3 / 3b completeness")
 n3 = len(glob.glob(str(R / "stage3_cross_dataset" / "*.json")))

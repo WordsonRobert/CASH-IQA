@@ -1,0 +1,25 @@
+{
+  "title": "CASH-IQA: Training-Free Blind Image Quality Assessment via Automated Fusion of Frozen Encoders",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Robert, Wordson",
+      "affiliation": "Department of Mathematics and Statistics, IISER Kolkata",
+      "orcid": "0009-0001-7340-5530"
+    }
+  ],
+  "keywords": [
+    "image quality assessment",
+    "blind image quality assessment",
+    "pretrained encoders",
+    "AutoML",
+    "CASH",
+    "Shapley values",
+    "kernel ridge regression"
+  ],
+  "description": "<p>Code, raw results and analysis for CASH-IQA, a study of no-reference image quality assessment with six frozen pretrained encoders (ARNIQA, CONTRIQUE, ResNet-50, DINOv2, CLIP, MAE) on six datasets (KADID-10k, CSIQ, TID2013, KonIQ-10k, LIVE Challenge, SPAQ).</p><p>The regressor family, the fusion weights and all hyperparameters are selected jointly inside reference-grouped nested cross-validation. The archive contains the frozen splits, every selected model and score (four search strategies, two protocols), exact Shapley attribution over all 63 re-tuned encoder subsets, cross-dataset transfer results, per-image test predictions, and the scripts that regenerate the tables and figures on a CPU.</p><p>Licences: code MIT; results, figures and documentation CC BY 4.0; the subjective scores in features/*/meta.csv belong to the dataset authors (see NOTICE.md). Dataset images, encoder weights and extracted features are not included.</p>"
+}

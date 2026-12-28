@@ -17,6 +17,7 @@ PY=${PY:-$(command -v python || command -v python3)}
 "$PY" run_jobs.py --stage 6 "$@"            # transfer shrinkage (needs stages 1 and 3)
 "$PY" ../03_analysis/sanity_checks.py       # integrity checks; exits 1 on any problem
 "$PY" ../03_analysis/shapley_fusion_gain.py # -> re-baselined Shapley values / interactions with CIs
+"$PY" ../03_analysis/robust_significance.py  # -> ../results/tables/significance_robust.csv (shipped predictions)
 "$PY" ../03_analysis/compare_published.py  # -> ../results/tables/comparison_published.csv
 "$PY" ../03_analysis/noretune_shapley_check.py > ../results/report_stage5.txt   # stage 5 vs exact Shapley
 "$PY" ../03_analysis/transfer_shrinkage.py     > ../results/report_stage6.txt   # stage 6 shrinkage analysis

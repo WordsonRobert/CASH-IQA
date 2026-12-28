@@ -4,7 +4,7 @@ frozen_encoder,Re-IQA,CVPR 2023,two frozen ResNet-50 + linear,70/10/20,median of
 frozen_encoder,ARNIQA,WACV 2024,frozen ResNet-50 + ridge,70/10/20 reference-disjoint,median of 10,0.908,0.962,0.880,,,0.905,https://openaccess.thecvf.com/content/WACV2024/papers/Agnolucci_ARNIQA_Learning_Distortion_Manifold_for_Image_Quality_Assessment_WACV_2024_paper.pdf,KonIQ/LIVEC not in main paper
 frozen_encoder,GRepQ-D,WACV 2024,frozen encoders + linear SVR,80/20,median of 100,,,,0.909,0.864,,https://eprints.iisc.ac.in/85039/2/lea_gen_per_rep_for_dat_eff_no_ref_ima_qua_ass_2024.pdf,supplementary Table 8
 frozen_encoder,TRIQA,arXiv 2025,frozen ConvNeXt + LinearSVR,80/20,median of 10,,,,0.915,0.837,0.911,https://arxiv.org/html/2507.12687v1,preprint
-frozen_encoder,SLIQUE,2024 (venue unconfirmed),frozen encoder + ridge,70/10/20,MEAN of 10,0.957,0.966,0.884,0.916,0.897,0.921,https://arxiv.org/html/2406.09858v3,reports mean not median
+frozen_encoder,SLIQUE,IEEE JSTSP 2024,frozen encoder + ridge,70/10/20,MEAN of 10,0.957,0.966,0.884,0.916,0.897,0.921,https://arxiv.org/html/2406.09858v3,reports mean not median
 frozen_encoder,SHAMISA,arXiv 2026,frozen + ridge,70/10/20 reference-disjoint,median of 10,0.922,0.981,0.904,,,0.914,https://arxiv.org/pdf/2603.13669,preprint; CSIQ above fine-tuned ceiling
 label_retrieval,Regression-free kNN,arXiv 2023,distortion module fine-tuned on IQA labels + kNN,8:2 reference-disjoint,median of 15,0.947,0.956,0.918,0.868,0.758,,https://ar5iv.labs.arxiv.org/html/2307.09279,not strictly training-free
 label_retrieval,IQARAG (Kimi-VL),arXiv 2026,LMM + retrieved MOS examples (no training),3:7 reference pool,not stated,0.736,,,0.908,0.847,0.843,https://arxiv.org/html/2601.08311v1,

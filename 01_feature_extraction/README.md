@@ -52,23 +52,23 @@ is therefore the only thing that changes.
 | `run_extraction.sh` | Extraction followed by verification, logged. |
 | `results/linear_probe_fidelity.csv` | Output of `verify_features.py` for every (dataset, encoder, variant). |
 | `results/extraction_manifest.json` | Per (dataset, encoder): dims, seconds, weight file sha256, library versions. |
-| `results/extraction_log.txt` | Full extraction log (paths anonymised). |
+| `results/extraction_log.txt` | Full extraction log (paths anonymised). The probe values at its end are an earlier 3-split run; `linear_probe_fidelity.csv` (10 splits) replaces them. |
 
 ## Fidelity check (median test SROCC, ridge probe, 10 × 70/10/20)
 
 | Dataset | ARNIQA ours / published | CONTRIQUE ours / published |
 |---|---|---|
-| KADID-10k | 0.920 / 0.908 | 0.932 / 0.934 |
-| CSIQ | 0.954 / 0.962 | 0.921 / 0.942 |
-| TID2013 | 0.881 / 0.880 | **0.735** / 0.843 |
-| KonIQ-10k | 0.867 / – | 0.882 / 0.894 |
-| LIVE Challenge | 0.752 / – | 0.815 / 0.845 |
-| SPAQ | 0.897 / 0.905 | 0.897 / 0.914 |
+| KADID-10k | 0.916 / 0.908 | 0.932 / 0.934 |
+| CSIQ | 0.956 / 0.962 | 0.922 / 0.942 |
+| TID2013 | 0.885 / 0.880 | 0.818 / 0.843 |
+| KonIQ-10k | 0.866 / – | 0.884 / 0.894 |
+| LIVE Challenge | 0.755 / – | 0.807 / 0.845 |
+| SPAQ | 0.899 / 0.905 | 0.898 / 0.914 |
 
-- **ARNIQA** reproduces its paper to within 0.012 on all four datasets that paper reports.
-- **CONTRIQUE** reproduces within 0.03 everywhere except TID2013, where this probe gives 0.735 against the
-  published 0.843. Inside the main pipeline, the tuned CONTRIQUE ridge baseline reaches 0.804 (holdout) and
-  0.866 (nested).
+- **ARNIQA** reproduces its paper to within 0.009 on all four datasets that paper reports.
+- **CONTRIQUE** is 0.002 to 0.038 below its published numbers; the largest gap is on LIVE Challenge. On TID2013 a
+  test part holds only 5 references, so the median still moves by several hundredths with the number of splits (the
+  same probe gives 0.735 on 3 splits).
 
 For this reason, the primary comparisons are made against ridge on the same features, under identical splits.
 Published numbers are reported as secondary context.
@@ -95,6 +95,7 @@ bash run_extraction.sh                   # about 6 h on a laptop RTX 4050 for 6 
 ```
 
 The full feature set is about 4.8 GB of H5 files. They are not tracked by git; only `features/{ds}/meta.csv` is.
+`features/SHA256SUMS` holds the checksums of the files behind the reported results.
 Dataset sizes: KADID-10k 10,125 · CSIQ 866 · TID2013 3,000 · KonIQ-10k 10,073 · LIVE Challenge 1,162 (the 7
 training images t1–t7 excluded) · SPAQ 11,125. LIVE IQA has a loader but is excluded, because no licence was
 available.
